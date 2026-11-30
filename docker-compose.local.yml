@@ -257,7 +257,7 @@ services:
   # Node.js API Server
   node-api:
     container_name: node-api
-    image: node:22-alpine
+    image: node:26-alpine
     working_dir: /app
     ports:
       - "8020:8020"
@@ -303,7 +303,7 @@ services:
   # 真实股票数据 API + 抓取调度，独立于 node-api
   stock-worker:
     container_name: stock-worker
-    image: node:22-alpine
+    image: node:26-alpine
     working_dir: /app
     ports:
       - "127.0.0.1:8182:8182"
@@ -335,7 +335,7 @@ services:
 
   maj-server:
     container_name: maj-server
-    image: node:22-alpine
+    image: node:26-alpine
     working_dir: /app
     ports:
       - "8181:8181"

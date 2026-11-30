@@ -106,6 +106,18 @@ The `majstatus` database is created by `config/init.sql`. Its statistics tables 
 docker compose exec -T postgres psql -U postgres -d majstatus < config/majstatus.sql
 ```
 
+### Node.js runtime
+
+`node-api`, `stock-worker`, `maj-server` and `moelink-gateway` use `node:26-alpine` (Node 26 LTS). The Node services keep `node_modules` in named volumes (`node_modules_cache`, `maj_node_modules_cache`, `stock_worker_node_modules_cache`). Native modules such as `bcrypt` and the Sentry profiler are built or selected per Node ABI, so after changing the Node major version, recreate those volumes once:
+
+```bash
+docker compose down
+docker volume rm genshin-quiz-dev_node_modules_cache genshin-quiz-dev_maj_node_modules_cache genshin-quiz-dev_stock_worker_node_modules_cache
+docker compose up -d --build
+```
+
+Adjust the volume name prefix if your Compose project directory is not `genshin-quiz-dev`.
+
 ### Error monitoring (Sentry)
 
 Every long-running service can report to Sentry. Empty DSNs disable reporting.
