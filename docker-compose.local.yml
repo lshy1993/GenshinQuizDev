@@ -47,7 +47,7 @@ services:
         - CMD
         - bun
         - -e
-        - "fetch('http://localhost:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        - "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
       interval: 30s
       retries: 3
       timeout: 10s
@@ -247,7 +247,7 @@ services:
     depends_on:
       - node-api
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:5173"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5173"]
       interval: 30s
       retries: 3
       timeout: 10s

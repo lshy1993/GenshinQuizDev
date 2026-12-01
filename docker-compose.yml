@@ -49,7 +49,7 @@ services:
         condition: service_healthy
     healthcheck:
       # 运行阶段是 nginx:alpine，镜像里没有 bun，必须用 wget 探活
-      test: ["CMD", "wget", "-qO-", "http://localhost:3000"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000"]
       interval: 30s
       retries: 3
       timeout: 10s
@@ -240,7 +240,7 @@ services:
       - "5173:5173"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:5173"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5173"]
       interval: 30s
       retries: 3
       timeout: 10s
